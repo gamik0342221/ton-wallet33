@@ -29,3 +29,4 @@ pnpm-debug.log*
 # backup files
 *.tar.gz
 *.zip
+lost+found/
