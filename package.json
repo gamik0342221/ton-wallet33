@@ -7,7 +7,7 @@
     "dev": "astro dev --host",
     "dev:local": "astro dev",
     "dev:show-urls": "bash show-urls.sh",
-    "build": "astro build",
+    "build": "astro build && node copy-assetsignore.js",
     "preview": "astro build && wrangler dev",
     "backup": "bash backup-project.sh",
     "astro": "astro",

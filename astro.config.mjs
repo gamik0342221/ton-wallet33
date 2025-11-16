@@ -2,8 +2,6 @@ import {defineConfig} from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import fs from 'fs';
-import path from 'path';
 
 // Patches node_modules/vite/dist/client/client.mjs
 function patchViteErrorOverlay() {
@@ -45,28 +43,6 @@ function injectDevScript(options = {}) {
   };
 }
 
-/**
- * Astro integration to copy .assetsignore to dist folder
- */
-function copyAssetsIgnore() {
-  return {
-    name: 'copy-assetsignore',
-    hooks: {
-      'astro:build:done': ({dir, logger}) => {
-        const sourceFile = '.assetsignore';
-        const destFile = path.join(dir.pathname, '.assetsignore');
-        
-        try {
-          fs.copyFileSync(sourceFile, destFile);
-          logger.info('✅ Copied .assetsignore to dist folder');
-        } catch (error) {
-          logger.warn(`Could not copy .assetsignore: ${error.message}`);
-        }
-      },
-    },
-  };
-}
-
 // https://astro.build/config
 export default defineConfig({
   base: '',
@@ -87,7 +63,6 @@ export default defineConfig({
   integrations: [
     react(),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
-    copyAssetsIgnore(),
   ],
   vite: {
     plugins: [tailwindcss(), patchViteErrorOverlay()],
