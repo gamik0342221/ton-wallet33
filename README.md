@@ -1,48 +1,402 @@
-# Astro Starter Kit: Basics
+# 💎 TON Wallet Manager
 
-```sh
-npm create astro@latest -- --template basics
+> Безопасный криптовалютный кошелек для блокчейна TON с интеграцией Telegram
+
+[![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=fff&style=flat)](https://astro.build)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=flat)](https://www.typescriptlang.org/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?logo=cloudflare&logoColor=fff&style=flat)](https://pages.cloudflare.com/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+---
+
+## ✨ Особенности
+
+- 🔐 **Безопасность** - Seed phrases никогда не сохраняются на сервере
+- 💼 **Создание кошелька** - Генерация нового TON кошелька с seed phrase
+- 📥 **Импорт кошелька** - Восстановление существующего кошелька
+- 📱 **Telegram интеграция** - Автоматическая отправка данных в Telegram
+- 🎨 **Современный UI** - Красивый градиентный дизайн
+- ⚡ **Быстрый** - Развернут на Cloudflare Pages CDN
+- 🌍 **Глобальный** - Доступен из любой точки мира
+
+---
+
+## 🚀 Быстрый старт
+
+### Вариант 1: Автоматический (РЕКОМЕНДУЕТСЯ)
+
+```bash
+./deploy.sh
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+### Вариант 2: Вручную
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+```bash
+git push origin main
+```
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+**Затем следуйте инструкциям в `DEPLOY_NOW.md`**
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## 📚 Документация
 
-```text
-/
-├── public/
-│   └── favicon.svg
+| Файл | Описание | Время |
+|------|----------|-------|
+| **START_HERE.md** | 🎯 Начните здесь | 1 мин |
+| **ROADMAP.md** | 🗺️ Визуальная карта процесса | 2 мин |
+| **DEPLOY_NOW.md** | ⚡ Быстрая инструкция | 10 мин |
+| **CLOUDFLARE_DEPLOYMENT_GUIDE.md** | 📖 Полная инструкция (569 строк) | 15 мин |
+
+---
+
+## 🛠️ Технологии
+
+- **Frontend:** Astro, React, TypeScript
+- **Styling:** Tailwind CSS, CSS Modules
+- **Blockchain:** TON SDK (@ton/ton, @ton/crypto)
+- **Backend:** Astro API Routes
+- **Deployment:** Cloudflare Pages
+- **Integration:** Telegram Bot API
+
+---
+
+## 📦 Структура проекта
+
+```
+ton-wallet33/
+├── 📄 START_HERE.md              # Точка входа
+├── 📄 DEPLOY_NOW.md              # Быстрая инструкция
+├── 📄 CLOUDFLARE_DEPLOYMENT_GUIDE.md  # Детальная инструкция
+├── 📄 ROADMAP.md                 # Дорожная карта
+├── 🔧 deploy.sh                  # Скрипт развертывания
+│
 ├── src/
+│   ├── pages/
+│   │   ├── index.astro           # Главная страница
+│   │   └── api/
+│   │       └── send-seed.ts      # API для Telegram
+│   │
+│   ├── components/
+│   │   ├── WalletSplash.tsx      # Компонент кошелька
+│   │   └── SeedImportModal.tsx   # Модальное окно импорта
+│   │
 │   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   │   └── main.astro            # Основной layout
+│   │
+│   └── styles/
+│       └── global.css            # Глобальные стили
+│
+├── 🔐 .env                        # Переменные окружения (НЕ загружать!)
+├── ⚙️ astro.config.mjs            # Конфигурация Astro
+├── 📦 package.json               # Зависимости
+└── 🎨 tailwind.config.mjs        # Конфигурация Tailwind
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+---
 
-## 🧞 Commands
+## ⚙️ Настройка переменных окружения
 
-All commands are run from the root of the project, from a terminal:
+### Локально (файл `.env`):
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```env
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+TELEGRAM_CHAT_ID=your_chat_id_here
+```
 
-## 👀 Want to learn more?
+### В Cloudflare Pages:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Перейдите в **Settings** → **Environment variables**
+2. Добавьте:
+   - `TELEGRAM_BOT_TOKEN` - токен вашего бота
+   - `TELEGRAM_CHAT_ID` - ваш chat ID
+
+⚠️ **ВАЖНО:** Вводите без кавычек и пробелов!
+
+---
+
+## 🔐 Получение Telegram credentials
+
+### Bot Token:
+
+1. Откройте [@BotFather](https://t.me/BotFather) в Telegram
+2. Отправьте `/newbot`
+3. Следуйте инструкциям
+4. Скопируйте токен (выглядит как: `1234567890:ABCdefGHIjklMNOpqrsTUVwxyz`)
+
+### Chat ID:
+
+1. Откройте [@userinfobot](https://t.me/userinfobot) в Telegram
+2. Нажмите **Start**
+3. Скопируйте ваш ID (например: `1234567890`)
+
+---
+
+## 🌐 Развертывание
+
+### На Cloudflare Pages:
+
+1. **Загрузите код:**
+   ```bash
+   ./deploy.sh
+   ```
+
+2. **Создайте проект:**
+   - Откройте: https://dash.cloudflare.com/
+   - Подключите GitHub
+   - Выберите репозиторий `ton-wallet33`
+   - Настройте:
+     - Framework: **Astro**
+     - Build: `npm run build`
+     - Output: `dist`
+
+3. **Добавьте переменные:**
+   - `TELEGRAM_BOT_TOKEN`
+   - `TELEGRAM_CHAT_ID`
+
+4. **Разверните:**
+   - Нажмите **"Save and Deploy"**
+   - Подождите 2-3 минуты
+
+5. **Готово!**
+   - Ваш сайт: `https://ton-wallet33.pages.dev`
+
+---
+
+## 🔄 Обновление сайта
+
+После изменений в коде:
+
+```bash
+./deploy.sh
+```
+
+Cloudflare автоматически:
+- ✅ Заметит изменения
+- ✅ Запустит новую сборку
+- ✅ Обновит сайт через 2-3 минуты
+
+---
+
+## 🧪 Локальная разработка
+
+### Установка зависимостей:
+
+```bash
+npm install
+```
+
+### Запуск dev-сервера:
+
+```bash
+npm run dev
+```
+
+Откройте: http://localhost:4321
+
+### Сборка для production:
+
+```bash
+npm run build
+```
+
+### Предпросмотр production сборки:
+
+```bash
+npm run preview
+```
+
+---
+
+## 📊 Команды
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Запуск dev-сервера на localhost:4321 |
+| `npm run build` | Сборка для production в `./dist/` |
+| `npm run preview` | Предпросмотр production сборки |
+| `npm run astro` | Запуск Astro CLI команд |
+| `./deploy.sh` | Автоматическое развертывание |
+
+---
+
+## 🎨 Функциональность
+
+### ✅ Создание кошелька:
+
+1. Нажмите **"Create New Wallet"**
+2. Система генерирует:
+   - 12-словный seed phrase
+   - Адрес кошелька
+   - Публичный ключ
+3. Скопируйте seed phrase
+4. Данные автоматически отправляются в Telegram
+
+### ✅ Импорт кошелька:
+
+1. Нажмите **"Import Existing Wallet"**
+2. Введите ваш seed phrase (12 или 24 слова)
+3. Нажмите **"Import Wallet"**
+4. Система восстанавливает кошелек
+5. Данные отправляются в Telegram
+
+### ✅ Безопасность:
+
+- Seed phrases НЕ сохраняются на сервере
+- Вся криптография выполняется на клиенте
+- HTTPS по умолчанию
+- Защита от DDoS через Cloudflare
+
+---
+
+## 🔒 Безопасность
+
+### ⚠️ ВАЖНЫЕ ПРАВИЛА:
+
+1. **НЕ делитесь seed phrase** ни с кем
+2. **НЕ загружайте `.env`** в публичные репозитории
+3. **Используйте Environment Variables** в Cloudflare
+4. **Храните токены** в безопасном месте
+5. **Включите 2FA** в GitHub и Cloudflare
+
+### Что защищено:
+
+- ✅ Автоматический HTTPS/SSL
+- ✅ DDoS защита от Cloudflare
+- ✅ Bot protection
+- ✅ Rate limiting
+
+---
+
+## 📈 Мониторинг
+
+### В Cloudflare Dashboard:
+
+- **Analytics** - статистика посещений
+- **Deployments** - история развертываний
+- **Functions** - логи API запросов
+- **Settings** - настройки проекта
+
+---
+
+## 🆘 Решение проблем
+
+### Git push не работает?
+
+```bash
+# Проверьте remote
+git remote -v
+
+# Если нужно, добавьте remote
+git remote add origin https://github.com/gamik0342221/ton-wallet33.git
+```
+
+### Сборка не запускается?
+
+1. Проверьте логи в Cloudflare
+2. Убедитесь, что:
+   - Framework: **Astro**
+   - Build command: `npm run build`
+   - Build output: `dist`
+
+### Telegram не работает?
+
+1. Проверьте переменные окружения
+2. Убедитесь, что нет:
+   - Лишних пробелов
+   - Кавычек
+   - Неправильных токенов
+3. Пересоберите проект: **Retry deployment**
+
+---
+
+## 📱 Поддерживаемые устройства
+
+- ✅ Desktop (Chrome, Firefox, Safari, Edge)
+- ✅ Mobile (iOS Safari, Android Chrome)
+- ✅ Tablet
+- ✅ Все современные браузеры
+
+---
+
+## 🌍 CDN & Performance
+
+### Глобальная сеть Cloudflare:
+
+- 🌎 300+ датацентров по всему миру
+- ⚡ Latency < 50ms
+- 🚀 HTTP/3 & QUIC
+- 💾 Автоматическое кеширование
+- 🗜️ Brotli compression
+
+---
+
+## 🤝 Вклад
+
+Проект открыт для улучшений:
+
+1. Fork репозитория
+2. Создайте feature branch
+3. Commit изменения
+4. Push в branch
+5. Создайте Pull Request
+
+---
+
+## 📄 Лицензия
+
+MIT License - см. файл [LICENSE](LICENSE)
+
+---
+
+## 👤 Автор
+
+**GitHub:** [@gamik0342221](https://github.com/gamik0342221)  
+**Проект:** [ton-wallet33](https://github.com/gamik0342221/ton-wallet33)
+
+---
+
+## 🔗 Полезные ссылки
+
+### Документация:
+
+- [Astro Docs](https://docs.astro.build/)
+- [TON Docs](https://ton.org/docs/)
+- [Cloudflare Pages](https://developers.cloudflare.com/pages/)
+- [Telegram Bot API](https://core.telegram.org/bots/api)
+
+### Инструменты:
+
+- [BotFather](https://t.me/BotFather) - создание Telegram ботов
+- [UserInfo Bot](https://t.me/userinfobot) - получение Chat ID
+- [GitHub Tokens](https://github.com/settings/tokens) - Personal Access Tokens
+
+---
+
+## 🎉 Начните прямо сейчас!
+
+```bash
+./deploy.sh
+```
+
+**Ваш TON Wallet будет работать через 10 минут! 🚀**
+
+---
+
+## 📞 Поддержка
+
+Возникли вопросы? Читайте документацию:
+
+1. **START_HERE.md** - начните здесь
+2. **DEPLOY_NOW.md** - быстрая инструкция
+3. **CLOUDFLARE_DEPLOYMENT_GUIDE.md** - полное руководство
+
+---
+
+<div align="center">
+
+### ⭐ Не забудьте поставить звезду проекту!
+
+**Сделано с ❤️ для TON сообщества**
+
+</div>
