@@ -1,5 +1,5 @@
 import {defineConfig} from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import vercel from '@astrojs/vercel/serverless';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -55,10 +55,10 @@ export default defineConfig({
     host: true, // Listen on all network interfaces (0.0.0.0)
     strictPort: true,
   },
-  adapter: cloudflare({
-    platformProxy: {
-      enabled: false,
-    },
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true
+    }
   }),
   integrations: [
     react(),
