@@ -43,6 +43,31 @@ function injectDevScript(options = {}) {
   };
 }
 
+/**
+ * Astro integration to copy .assetsignore to dist folder
+ */
+function copyAssetsIgnore() {
+  return {
+    name: 'copy-assetsignore',
+    hooks: {
+      'astro:build:done': async ({dir, logger}) => {
+        const fs = await import('fs');
+        const path = await import('path');
+        
+        const sourceFile = '.assetsignore';
+        const destFile = path.join(dir.pathname, '.assetsignore');
+        
+        try {
+          await fs.promises.copyFile(sourceFile, destFile);
+          logger.info('✅ Copied .assetsignore to dist folder');
+        } catch (error) {
+          logger.warn(`Could not copy .assetsignore: ${error.message}`);
+        }
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   base: '',
@@ -63,6 +88,7 @@ export default defineConfig({
   integrations: [
     react(),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
+    copyAssetsIgnore(),
   ],
   vite: {
     plugins: [tailwindcss(), patchViteErrorOverlay()],
