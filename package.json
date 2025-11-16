@@ -1,20 +1,14 @@
 {
-  "name": "astro",
+  "name": "ton-wallet333",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "predev": "npx kill-port 3000 || true",
-    "dev": "astro dev --host",
-    "dev:local": "astro dev",
-    "dev:show-urls": "bash show-urls.sh",
-    "build": "astro build && node copy-assetsignore.js",
-    "preview": "astro build && wrangler dev",
-    "backup": "bash backup-project.sh",
-    "astro": "astro",
-    "cf-typegen": "wrangler types"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.7",
     "@astrojs/react": "4.3.0",
     "@astrojs/vercel": "9.0.0",
     "@hookform/resolvers": "5.2.1",
@@ -66,15 +60,10 @@
     "tailwind-merge": "3.3.1",
     "tailwindcss": "4.1.11",
     "vaul": "1.1.2",
-    "webflow-api": "3.2.0",
     "zod": "4.0.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.4",
-    "@cloudflare/workers-types": "4.20250726.0",
-    "dotenv": "17.2.3",
-    "kill-port": "2.0.1",
-    "tw-animate-css": "1.3.6",
-    "wrangler": "4.26.1"
+    "tw-animate-css": "1.3.6"
   }
 }
